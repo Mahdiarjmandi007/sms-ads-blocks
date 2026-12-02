@@ -3,7 +3,7 @@
 یک اپلیکیشن سبک، رایگان و کاملاً آفلاین برای اندروید (نسخه ۸ به بالا) که پیامک‌های تبلیغاتی (مانند پیامک‌های دارای `لغو11`، `لغو 11`، `لغو۱۱`، `لغو ۱۱` یا هر عبارت دلخواه دیگر) را تشخیص می‌دهد و جلوی نمایش نوتیفیکیشن آن‌ها را می‌گیرد — **بدون اینکه پیامک‌ها را حذف کند یا برنامه پیامک پیش‌فرض گوشی شما را تغییر دهد.**
 
 ---
-<img width="590" height="1093" alt="SMS_Filter (2)" src="https://github.com/user-attachments/assets/0d51ff02-303b-4b3b-ace3-be7d01cd4be9" />
+<img width="290" height="545" alt="SMS_Filter (2)" src="https://github.com/user-attachments/assets/0d51ff02-303b-4b3b-ace3-be7d01cd4be9" />
 <img width="290" height="545" alt="SMS_Filter" src="https://github.com/user-attachments/assets/8e162637-a469-4149-8038-94ef7c8b6d68" />
 
 
