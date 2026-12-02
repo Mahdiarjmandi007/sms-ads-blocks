@@ -4,7 +4,7 @@
 
 ---
 <img width="590" height="1093" alt="SMS_Filter (2)" src="https://github.com/user-attachments/assets/0d51ff02-303b-4b3b-ace3-be7d01cd4be9" />
-<img width="590" height="1093" alt="SMS_Filter" src="https://github.com/user-attachments/assets/8e162637-a469-4149-8038-94ef7c8b6d68" />
+<img width="290" height="545" alt="SMS_Filter" src="https://github.com/user-attachments/assets/8e162637-a469-4149-8038-94ef7c8b6d68" />
 
 
 ## امکانات نسخه فعلی (1.2.0)
