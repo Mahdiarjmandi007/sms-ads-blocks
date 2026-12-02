@@ -41,7 +41,7 @@ public final class SmsReceiver extends BroadcastReceiver {
 
         if (!hasText) return;
         String body = combinedText.toString();
-        if (SmsFilter.shouldSuppress(body)) return;
+        if (SmsFilter.shouldSuppress(context, body)) return;
 
         SmsNotifications.show(context, sender, body);
     }

@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="پیامک‌هایی که شامل «لغو11» یا «لغو 11» باشند بی‌صدا می‌مانند. سایر پیامک‌ها اعلان دریافت می‌کنند."
+            android:text="پیامک‌هایی که شامل عبارات فعال زیر باشند بی‌صدا می‌مانند. سایر پیامک‌ها با نام مخاطب اعلان دریافت می‌کنند."
             android:textColor="#44516A"
             android:textSize="16sp" />
 
@@ -76,6 +76,15 @@
             android:layout_marginTop="8dp"
             android:text="تنظیمات اعلان برنامه SMS فعلی" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
+            android:text="درصورتی که اعلان های قبلی را به صورت کامل غیرفعال نکنید برای هر پیامک ، دو بار اعلان دریافت میکنید."
+            android:textColor="#B45309"
+            android:textSize="13sp" />
+
         <Button
             android:id="@+id/appSettingsButton"
             android:layout_width="match_parent"
@@ -86,8 +95,60 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="۳. آزمایش بدون ارسال SMS واقعی"
+            android:layout_marginTop="25dp"
+            android:text="۳. عبارات فیلتر تبلیغات"
+            android:textColor="#172033"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="پیامک‌هایی که شامل عبارات فعال زیر باشند بدون اعلان می‌مانند. می‌توانید هر مورد را موقتاً غیرفعال یا حذف کنید:"
+            android:textColor="#44516A"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/newKeywordInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="#6679CC"
+                android:hint="عبارت جدید (مثلاً: تخفیف یا لغو)"
+                android:inputType="text"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:textDirection="rtl" />
+
+            <Button
+                android:id="@+id/addKeywordButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="افزودن" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/keywordsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="۴. آزمایش بدون ارسال SMS واقعی"
             android:textColor="#172033"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -97,11 +158,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:backgroundTint="#6679CC"
             android:hint="مثال: تخفیف ویژه - لغو 11"
             android:inputType="textMultiLine"
             android:minLines="2"
             android:padding="12dp"
-            android:backgroundTint="#6679CC"
             android:textDirection="rtl" />
 
         <Button
@@ -124,7 +185,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:paddingBottom="36dp"
-            android:text="حریم خصوصی: متن پیامک به اینترنت ارسال یا در این برنامه ذخیره نمی‌شود. این فیلتر پیامک را حذف یا مسدود نمی‌کند؛ فقط اعلان را کنترل می‌کند."
+            android:text="حریم خصوصی: متن پیامک و اطلاعات مخاطبین به اینترنت ارسال نمی‌شوند. دسترسی مخاطبین فقط برای نمایش نام فرستنده روی اعلان استفاده می‌شود و این فیلتر پیامک را حذف یا مسدود نمی‌کند."
             android:textColor="#677387"
             android:textSize="13sp" />
     </LinearLayout>
