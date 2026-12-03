@@ -1,4 +1,7 @@
-package com.example.smsnotificationfilter;
+package com.example.smsnotificationfilter.receiver;
+
+import com.example.smsnotificationfilter.filter.SmsFilter;
+import com.example.smsnotificationfilter.notification.SmsNotifications;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

@@ -1,4 +1,7 @@
-package com.example.smsnotificationfilter;
+package com.example.smsnotificationfilter.notification;
+
+import com.example.smsnotificationfilter.R;
+import com.example.smsnotificationfilter.filter.SmsFilter;
 
 import android.Manifest;
 import android.app.Notification;

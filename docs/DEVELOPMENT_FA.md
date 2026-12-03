@@ -14,26 +14,51 @@
 
 **هشدار:** خاموش‌کردن تمام اعلان‌های برنامه اصلی ممکن است اعلان MMS و پیام‌های RCS را نیز خاموش کند. این پروژه فقط SMS معمولی را پردازش می‌کند؛ اعلان‌های RCS/MMS را جایگزین نمی‌کند. روی برخی دستگاه‌ها یا پیامک‌های خاص (برای نمونه پیام‌های دارای SMS Retriever hash) ممکن است اعلان جایگزین ساخته نشود. هیچ روش کمکی غیرپیش‌فرضی تضمین ۱۰۰٪ برای تمام پیام‌رسان‌ها ندارد.
 
+## ساختار پروژه
+
+```text
+.
+├── app/                          # ماژول اصلی اپلیکیشن
+│   ├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/smsnotificationfilter/
+│       │   ├── filter/SmsFilter.java
+│       │   ├── notification/SmsNotifications.java
+│       │   ├── receiver/SmsReceiver.java
+│       │   └── ui/MainActivity.java
+│       └── res/                  # layout، drawable، mipmap و values
+├── docs/                         # مستندات توسعه
+├── gradle/wrapper/               # Gradle Wrapper
+├── .github/workflows/            # ساخت خودکار APK با GitHub Actions
+├── build.gradle
+├── settings.gradle
+└── gradle.properties
+```
+
 ## بازکردن و ساخت با Android Studio
 
-1. پوشه `SMS_Notification_Filter_Android` را از فایل ZIP خارج کنید.
-2. در Android Studio گزینه **Open** را بزنید و این پوشه را انتخاب کنید.
-3. Java 17، Android SDK Platform 35 و Gradle 8.11.1 را نصب کنید. پروژه از Android Gradle Plugin 8.9.2 استفاده می‌کند.
-4. این بسته شامل `gradle-wrapper.jar` نیست. اگر Android Studio نیاز به Gradle wrapper داشت، Gradle 8.11.1 را روی کامپیوتر نصب و در ریشه پروژه دستور `gradle wrapper --gradle-version 8.11.1` را اجرا کنید، سپس **Sync Project with Gradle Files** را بزنید.
-5. گوشی را با USB Debugging متصل کنید و از دکمه **Run** استفاده کنید؛ یا از منوی **Build > Build APK(s)** خروجی APK بسازید.
-6. در اولین اجرا روی **اعطای مجوزها** بزنید و مجوزهای دریافت SMS و اعلان را قبول کنید.
-7. روی **تنظیمات اعلان برنامه SMS فعلی** بزنید و تمام اعلان‌های برنامه SMS اصلی را غیرفعال کنید.
-8. اعلان‌های **SMS Notification Filter** را روشن نگه دارید.
-9. درون برنامه دو عبارت `لغو11` و `لغو 11` و یک متن عادی را آزمایش کنید.
-10. برای بررسی دریافت SMS واقعی، از یک گوشی دیگر به سیم‌کارت خود SMS بفرستید.
+1. مخزن را clone کنید (یا فایل ZIP را خارج کنید) و پوشه ریشه پروژه را در Android Studio با گزینه **Open** باز کنید.
+2. Java 17 و Android SDK Platform 35 را نصب کنید. پروژه از Android Gradle Plugin 8.9.2 و Gradle 8.11.1 استفاده می‌کند و Gradle Wrapper همراه مخزن است.
+3. برای ساخت از خط فرمان، در ریشه پروژه اجرا کنید:
+   ```bash
+   ./gradlew :app:assembleDebug
+   ```
+   در ویندوز: `gradlew.bat :app:assembleDebug`
+4. گوشی را با USB Debugging متصل کنید و از دکمه **Run** استفاده کنید؛ یا از منوی **Build > Build APK(s)** خروجی APK بسازید.
+5. در اولین اجرا روی **اعطای مجوزها** بزنید و مجوزهای دریافت SMS و اعلان را قبول کنید.
+6. روی **تنظیمات اعلان برنامه SMS فعلی** بزنید و تمام اعلان‌های برنامه SMS اصلی را غیرفعال کنید.
+7. اعلان‌های **SMS Notification Filter** را روشن نگه دارید.
+8. درون برنامه دو عبارت `لغو11` و `لغو 11` و یک متن عادی را آزمایش کنید.
+9. برای بررسی دریافت SMS واقعی، از یک گوشی دیگر به سیم‌کارت خود SMS بفرستید.
 
 ## معماری
 
-- `SmsReceiver.java`: دریافت `SMS_RECEIVED` و اتصال بخش‌های SMS چندقسمتی
-- `SmsFilter.java`: بررسی دقیق حضور دو عبارت
-- `SmsNotifications.java`: ساخت کانال و اعلان برای پیام‌های غیرمسدود
-- `MainActivity.java`: رابط فارسی، درخواست مجوز و تست درون‌برنامه‌ای
-- `AndroidManifest.xml`: مجوزهای `RECEIVE_SMS` و `POST_NOTIFICATIONS`
+- `app/src/main/java/.../receiver/SmsReceiver.java`: دریافت `SMS_RECEIVED` و اتصال بخش‌های SMS چندقسمتی
+- `app/src/main/java/.../filter/SmsFilter.java`: بررسی دقیق حضور دو عبارت
+- `app/src/main/java/.../notification/SmsNotifications.java`: ساخت کانال و اعلان برای پیام‌های غیرمسدود
+- `app/src/main/java/.../ui/MainActivity.java`: رابط فارسی، درخواست مجوز و تست درون‌برنامه‌ای
+- `app/src/main/AndroidManifest.xml`: مجوزهای `RECEIVE_SMS` و `POST_NOTIFICATIONS`
 
 ## حریم خصوصی
 
@@ -53,7 +78,7 @@
 
 1. پروژه را در یک Repository گیت‌هاب آپلود کنید (همراه با پوشه مخفی `.github`).
 2. در صفحه Repository به تب **Actions** بروید؛ workflow **Build Android APK** را انتخاب کنید.
-3. اگر دکمه **Run workflow** دیده می‌شود، آن را بزنید. اجرای خودکار روی push به شاخه main/master نیز تنظیم شده است.
+3. اگر دکمه **Run workflow** دیده می‌شود، آن را بزنید. اجرای خودکار روی push به شاخه main/master و همچنین روی pull request‌ها تنظیم شده است.
 4. پس از اجرای موفق، در صفحه همان run قسمت **Artifacts**، فایل **SMS-Notification-Filter-APK** را دانلود کنید.
 5. فایل دانلودشده ZIP است؛ آن را Extract کنید و **app-debug.apk** را به گوشی انتقال دهید.
 
