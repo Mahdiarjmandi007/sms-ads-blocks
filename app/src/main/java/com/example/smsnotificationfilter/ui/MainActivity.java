@@ -194,8 +194,39 @@ public final class MainActivity extends Activity {
             return;
         }
 
-        LayoutInflater inflater = LayoutInflater.from(this);
+        boolean hasColonDefault = false;
         for (SmsFilter.FilterRule rule : rules) {
+            if (rule.defaultRule && rule.text.contains(":")) {
+                hasColonDefault = true;
+                break;
+            }
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        int defaultRulesShown = 0;
+        boolean colonDefaultShown = false;
+        boolean hasHiddenDefaults = false;
+
+        for (SmsFilter.FilterRule rule : rules) {
+            if (rule.defaultRule) {
+                boolean showDefault;
+                if (defaultRulesShown == 0) {
+                    showDefault = true;
+                } else if (!colonDefaultShown && hasColonDefault && rule.text.contains(":")) {
+                    showDefault = true;
+                    colonDefaultShown = true;
+                } else if (defaultRulesShown < 2 && !hasColonDefault) {
+                    showDefault = true;
+                } else {
+                    showDefault = false;
+                }
+                if (!showDefault) {
+                    hasHiddenDefaults = true;
+                    continue;
+                }
+                defaultRulesShown++;
+            }
+
             View row = inflater.inflate(R.layout.item_filter_keyword, keywordsContainer, false);
             Switch keywordSwitch = row.findViewById(R.id.keywordSwitch);
             TextView keywordText = row.findViewById(R.id.keywordText);
@@ -217,6 +248,23 @@ public final class MainActivity extends Activity {
             });
             keywordsContainer.addView(row);
         }
+
+        if (hasHiddenDefaults) {
+            TextView note = new TextView(this);
+            note.setText("سایر حالت‌های پیش‌فرض (با فاصله، دو نقطه و اعداد فارسی) به‌صورت خودکار فعال هستند.");
+            note.setTextColor(0xFF6B7280);
+            note.setTextSize(12f);
+            note.setLineSpacing(0f, 1.35f);
+            note.setPadding(0, dp(8), 0, 0);
+            note.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            keywordsContainer.addView(note);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void applyRuleVisualState(TextView keywordText, boolean enabled) {

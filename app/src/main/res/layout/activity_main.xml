@@ -68,19 +68,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_hero_badge"
-                android:fontFamily="sans-serif-medium"
-                android:paddingStart="12dp"
-                android:paddingTop="7dp"
-                android:paddingEnd="12dp"
-                android:paddingBottom="7dp"
-                android:text="۱۰۰٪ آفلاین  •  بدون حذف پیامک"
-                android:textColor="@color/white"
-                android:textSize="12sp" />
         </LinearLayout>
 
         <!-- Content -->

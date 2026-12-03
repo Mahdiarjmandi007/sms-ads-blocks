@@ -55,7 +55,7 @@
 ## معماری
 
 - `app/src/main/java/.../receiver/SmsReceiver.java`: دریافت `SMS_RECEIVED` و اتصال بخش‌های SMS چندقسمتی
-- `app/src/main/java/.../filter/SmsFilter.java`: بررسی دقیق حضور دو عبارت
+- `app/src/main/java/.../filter/SmsFilter.java`: بررسی حضور حالت‌های پیش‌فرض و عبارت‌های سفارشی کاربر
 - `app/src/main/java/.../notification/SmsNotifications.java`: ساخت کانال و اعلان برای پیام‌های غیرمسدود
 - `app/src/main/java/.../ui/MainActivity.java`: رابط فارسی، درخواست مجوز و تست درون‌برنامه‌ای
 - `app/src/main/AndroidManifest.xml`: مجوزهای `RECEIVE_SMS` و `POST_NOTIFICATIONS`

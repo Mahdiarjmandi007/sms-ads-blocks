@@ -20,19 +20,31 @@ import java.util.Locale;
 public final class SmsFilter {
     private static final String PREFS_NAME = "sms_filter_prefs";
     private static final String KEY_INITIALIZED = "rules_initialized_v2";
+    private static final String KEY_COLON_DEFAULTS_MIGRATED = "colon_defaults_migrated_v1";
     private static final String KEY_RULES = "rules_json";
     private static final String LEGACY_KEY_KEYWORDS = "keywords_json";
-    private static final List<String> DEFAULT_KEYWORDS = Arrays.asList(
+    private static final List<String> BASE_DEFAULT_KEYWORDS = Arrays.asList(
             "لغو11", "لغو 11", "لغو۱۱", "لغو ۱۱"
     );
+    private static final List<String> COLON_DEFAULT_KEYWORDS = Arrays.asList(
+            "لغو:۱۱", "لغو :۱۱", "لغو: ۱۱", "لغو : ۱۱",
+            "لغو:11", "لغو :11", "لغو: 11", "لغو : 11"
+    );
+    private static final List<String> DEFAULT_KEYWORDS = buildDefaultKeywordList();
 
     public static final class FilterRule {
         public final String text;
         public final boolean enabled;
+        public final boolean defaultRule;
 
         public FilterRule(String text, boolean enabled) {
+            this(text, enabled, false);
+        }
+
+        public FilterRule(String text, boolean enabled, boolean defaultRule) {
             this.text = text;
             this.enabled = enabled;
+            this.defaultRule = defaultRule;
         }
     }
 
@@ -49,6 +61,9 @@ public final class SmsFilter {
                 mergeLegacyKeywords(initial, legacyJson);
             }
             saveRules(prefs, initial);
+            prefs.edit()
+                    .putBoolean(KEY_COLON_DEFAULTS_MIGRATED, true)
+                    .apply();
             return initial;
         }
 
@@ -61,18 +76,27 @@ public final class SmsFilter {
                 if (obj != null) {
                     String text = obj.optString("text", "");
                     boolean enabled = obj.optBoolean("enabled", true);
+                    boolean defaultRule = obj.optBoolean("defaultRule", isDefaultKeyword(text));
                     if (!text.isEmpty()) {
-                        result.add(new FilterRule(text, enabled));
+                        result.add(new FilterRule(text, enabled, defaultRule));
                     }
                 } else {
                     String legacyText = array.optString(i, "");
                     if (!legacyText.isEmpty()) {
-                        result.add(new FilterRule(legacyText, true));
+                        result.add(new FilterRule(legacyText, true,
+                                isDefaultKeyword(legacyText)));
                     }
                 }
             }
         } catch (JSONException ignored) {
             return buildDefaultRules();
+        }
+        if (!prefs.getBoolean(KEY_COLON_DEFAULTS_MIGRATED, false)) {
+            mergeColonDefaults(result);
+            saveRules(prefs, result);
+            prefs.edit()
+                    .putBoolean(KEY_COLON_DEFAULTS_MIGRATED, true)
+                    .apply();
         }
         return result;
     }
@@ -90,7 +114,7 @@ public final class SmsFilter {
             }
         }
 
-        rules.add(new FilterRule(keyword, true));
+        rules.add(new FilterRule(keyword, true, false));
         SharedPreferences prefs = context.getApplicationContext()
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         saveRules(prefs, rules);
@@ -104,7 +128,7 @@ public final class SmsFilter {
         for (int i = 0; i < rules.size(); i++) {
             FilterRule rule = rules.get(i);
             if (rule.text.equals(text)) {
-                rules.set(i, new FilterRule(rule.text, enabled));
+                rules.set(i, new FilterRule(rule.text, enabled, rule.defaultRule));
                 changed = true;
                 break;
             }
@@ -154,12 +178,41 @@ public final class SmsFilter {
         return false;
     }
 
+    private static List<String> buildDefaultKeywordList() {
+        List<String> keywords = new ArrayList<>(BASE_DEFAULT_KEYWORDS);
+        keywords.addAll(COLON_DEFAULT_KEYWORDS);
+        return keywords;
+    }
+
+    private static boolean isDefaultKeyword(String text) {
+        if (text == null) return false;
+        for (String keyword : DEFAULT_KEYWORDS) {
+            if (keyword.equals(text)) return true;
+        }
+        return false;
+    }
+
     private static List<FilterRule> buildDefaultRules() {
         List<FilterRule> defaults = new ArrayList<>();
         for (String keyword : DEFAULT_KEYWORDS) {
-            defaults.add(new FilterRule(keyword, true));
+            defaults.add(new FilterRule(keyword, true, true));
         }
         return defaults;
+    }
+
+    private static void mergeColonDefaults(List<FilterRule> rules) {
+        for (String keyword : COLON_DEFAULT_KEYWORDS) {
+            boolean exists = false;
+            for (FilterRule rule : rules) {
+                if (rule.text.equals(keyword)) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists) {
+                rules.add(new FilterRule(keyword, true, true));
+            }
+        }
     }
 
     private static void mergeLegacyKeywords(List<FilterRule> target, String legacyJson) {
@@ -177,7 +230,7 @@ public final class SmsFilter {
                     }
                 }
                 if (!exists) {
-                    target.add(new FilterRule(value, true));
+                    target.add(new FilterRule(value, true, isDefaultKeyword(value)));
                 }
             }
         } catch (JSONException ignored) {
@@ -192,6 +245,7 @@ public final class SmsFilter {
             try {
                 obj.put("text", rule.text);
                 obj.put("enabled", rule.enabled);
+                obj.put("defaultRule", rule.defaultRule);
                 array.put(obj);
             } catch (JSONException ignored) {
                 // Skip invalid entry
