@@ -7,35 +7,34 @@
     android:gravity="center_vertical"
     android:layoutDirection="rtl"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingTop="6dp"
-    android:paddingEnd="8dp"
-    android:paddingBottom="6dp">
+    android:paddingStart="14dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="8dp">
 
     <Switch
         android:id="@+id/keywordSwitch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="10dp" />
+        android:layout_marginEnd="10dp"
+        android:minHeight="44dp" />
 
     <TextView
         android:id="@+id/keywordText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="#172033"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_primary"
         android:textDirection="rtl"
         android:textSize="15sp" />
 
     <Button
         android:id="@+id/deleteKeywordButton"
-        style="?android:attr/borderlessButtonStyle"
+        style="@style/SmsFilterButtonDangerSoft"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:minWidth="56dp"
-        android:minHeight="36dp"
-        android:text="حذف"
-        android:textColor="#DC2626"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:minWidth="60dp"
+        android:text="حذف" />
 </LinearLayout>
