@@ -1,4 +1,4 @@
-package com.example.smsnotificationfilter;
+package com.example.smsnotificationfilter.filter;
 
 import android.content.Context;
 import android.content.SharedPreferences;

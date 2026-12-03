@@ -1,0 +1,20 @@
+* text=auto
+
+*.java text
+*.xml text
+*.gradle text
+*.md text
+*.yml text
+*.yaml text
+*.properties text
+
+# Keep shell scripts LF so they run on Linux/macOS
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Windows scripts
+gradlew.bat text eol=crlf
+
+*.jar binary
+*.png binary
+*.jpg binary

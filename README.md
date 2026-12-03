@@ -56,11 +56,25 @@
 
 ---
 
+## ساختار مخزن
+
+- `app/` — ماژول اصلی اندروید (کد Java و منابع)
+- `docs/` — مستندات توسعه و راهنمای ساخت
+- `gradle/wrapper/` — Gradle Wrapper (نسخه 8.11.1)
+- `.github/workflows/` — ساخت خودکار APK با GitHub Actions
+
+راهنمای کامل ساختار، معماری و ساخت پروژه: [docs/DEVELOPMENT_FA.md](docs/DEVELOPMENT_FA.md)
+
+---
+
 ## ساخت نسخه شخصی از کد منبع
 
 - این پروژه با **Java 17**، **Android Gradle Plugin 8.9.2**، **Gradle 8.11.1** و **compileSdk 35** (با `minSdk 26`) نوشته شده است.
-- برای ساخت خودکار نسخه Release امضاشده در GitHub Actions، این ۴ مقدار را در مسیر `Settings → Secrets and variables → Actions` مخزن خود تنظیم کنید:
-  - `KEYSTORE_BASE64`
-  - `KEYSTORE_PASSWORD`
-  - `KEY_ALIAS`
-  - `KEY_PASSWORD`
+- برای ساخت محلی در ریشه پروژه اجرا کنید:
+  ```bash
+  ./gradlew :app:assembleDebug
+  ```
+  در ویندوز: `gradlew.bat :app:assembleDebug`
+- خروجی APK در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود.
+- ساخت خودکار APK در GitHub Actions روی push به شاخه `main`/`master` و همچنین روی pull request‌ها اجرا می‌شود.
+- امضای نسخه Release از طریق متغیرهای محیطی `SIGNING_STORE_FILE`، `SIGNING_STORE_PASSWORD`، `SIGNING_KEY_ALIAS` و `SIGNING_KEY_PASSWORD` در `app/build.gradle` پشتیبانی می‌شود.

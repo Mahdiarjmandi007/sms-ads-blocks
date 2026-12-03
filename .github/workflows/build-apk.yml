@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
+  pull_request:
 
 permissions:
   contents: read
@@ -34,38 +35,18 @@ jobs:
             fi
           fi
 
-      - name: Install Gradle 8.11.1
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.11.1'
           cache-provider: 'basic'
 
       - name: Build debug APK
-        run: |
-          SETTINGS_FILE="$(find . -maxdepth 4 -name settings.gradle -print -quit)"
-          if [ -z "$SETTINGS_FILE" ]; then
-            ZIP_FILE="$(find . -maxdepth 2 -name '*.zip' -print -quit)"
-            if [ -n "$ZIP_FILE" ]; then
-              echo "Unzipping $ZIP_FILE..."
-              unzip -q "$ZIP_FILE" -d _extracted
-              SETTINGS_FILE="$(find _extracted -maxdepth 4 -name settings.gradle -print -quit)"
-            fi
-          fi
-          if [ -z "$SETTINGS_FILE" ]; then
-            echo "ERROR: settings.gradle not found in repository!"
-            find . -maxdepth 3
-            exit 1
-          fi
-          PROJECT_DIR="$(dirname "$SETTINGS_FILE")"
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Found Gradle project in: $PROJECT_DIR"
-          cd "$PROJECT_DIR"
-          gradle --no-daemon :app:assembleDebug
+        run: ./gradlew --no-daemon :app:assembleDebug
 
       - name: Downloadable APK
         uses: actions/upload-artifact@v7
         with:
           name: SMS-Notification-Filter-APK
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
