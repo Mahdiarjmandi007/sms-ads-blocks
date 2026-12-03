@@ -2,191 +2,430 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FC"
+    android:background="@drawable/bg_screen"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:layoutDirection="rtl"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="فیلتر اعلان پیامک"
-            android:textColor="#172033"
-            android:textSize="27sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="پیامک‌هایی که شامل عبارات فعال زیر باشند بی‌صدا می‌مانند. سایر پیامک‌ها با نام مخاطب اعلان دریافت می‌کنند."
-            android:textColor="#44516A"
-            android:textSize="16sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="۱. فعال‌سازی دسترسی‌ها"
-            android:textColor="#172033"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/permissionStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#44516A"
-            android:textSize="15sp" />
-
-        <Button
-            android:id="@+id/permissionsButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="اعطای مجوزها" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
-            android:text="۲. خاموش‌کردن اعلان برنامه پیامک قبلی"
-            android:textColor="#172033"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="7dp"
-            android:text="اعلان برنامه Messages یا Samsung Messages را غیرفعال کنید تا اعلان تکراری یا اعلانِ پیامک مسدودشده ظاهر نشود. خود برنامه پیامک همچنان پیام‌ها را ذخیره می‌کند."
-            android:textColor="#44516A"
-            android:textSize="15sp" />
-
-        <Button
-            android:id="@+id/originalSmsSettingsButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="تنظیمات اعلان برنامه SMS فعلی" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="8dp"
-            android:text="درصورتی که اعلان های قبلی را به صورت کامل غیرفعال نکنید برای هر پیامک ، دو بار اعلان دریافت میکنید."
-            android:textColor="#B45309"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/appSettingsButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="تنظیمات اعلان این برنامه" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
-            android:text="۳. عبارات فیلتر تبلیغات"
-            android:textColor="#172033"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="پیامک‌هایی که شامل عبارات فعال زیر باشند بدون اعلان می‌مانند. می‌توانید هر مورد را موقتاً غیرفعال یا حذف کنید:"
-            android:textColor="#44516A"
-            android:textSize="15sp" />
-
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center_vertical"
-            android:layoutDirection="rtl"
-            android:orientation="horizontal">
+            android:background="@drawable/bg_header"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="30dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="28dp">
 
-            <EditText
-                android:id="@+id/newKeywordInput"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:backgroundTint="#6679CC"
-                android:hint="عبارت جدید (مثلاً: تخفیف یا لغو)"
-                android:inputType="text"
-                android:padding="12dp"
-                android:singleLine="true"
-                android:textDirection="rtl" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/addKeywordButton"
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_logo_circle"
+                    android:contentDescription="آیکون فیلتر پیامک"
+                    android:padding="14dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_notification_sms" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:includeFontPadding="false"
+                        android:text="فیلتر اعلان پیامک"
+                        android:textColor="@color/white"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="sans-serif"
+                        android:text="تبلیغات را بی‌صدا کن، پیام‌های مهم را نگه دار"
+                        android:textColor="@color/white_70"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="افزودن" />
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_hero_badge"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="12dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="7dp"
+                android:text="۱۰۰٪ آفلاین  •  بدون حذف پیامک"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Content -->
         <LinearLayout
-            android:id="@+id/keywordsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical" />
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:text="۴. آزمایش بدون ارسال SMS واقعی"
-            android:textColor="#172033"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            <!-- 1. Permissions -->
+            <LinearLayout
+                style="@style/SmsFilterCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-        <EditText
-            android:id="@+id/testMessage"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#6679CC"
-            android:hint="مثال: تخفیف ویژه - لغو 11"
-            android:inputType="textMultiLine"
-            android:minLines="2"
-            android:padding="12dp"
-            android:textDirection="rtl" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/testButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="بررسی متن و تست اعلان" />
+                    <TextView
+                        style="@style/SmsFilterSectionNumber"
+                        android:text="۱" />
 
-        <TextView
-            android:id="@+id/testResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#44516A"
-            android:textSize="15sp" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:paddingBottom="36dp"
-            android:text="حریم خصوصی: متن پیامک و اطلاعات مخاطبین به اینترنت ارسال نمی‌شوند. دسترسی مخاطبین فقط برای نمایش نام فرستنده روی اعلان استفاده می‌شود و این فیلتر پیامک را حذف یا مسدود نمی‌کند."
-            android:textColor="#677387"
-            android:textSize="13sp" />
+                        <TextView
+                            style="@style/SmsFilterSectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="فعال‌سازی دسترسی‌ها" />
+
+                        <TextView
+                            style="@style/SmsFilterSectionSubtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="دریافت پیامک و نمایش اعلان" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/permissionStatus"
+                    style="@style/SmsFilterStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_status"
+                    android:padding="14dp" />
+
+                <Button
+                    android:id="@+id/permissionsButton"
+                    style="@style/SmsFilterButtonPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="اعطای مجوزها" />
+            </LinearLayout>
+
+            <!-- 2. Notification settings -->
+            <LinearLayout
+                style="@style/SmsFilterCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SmsFilterSectionNumber"
+                        android:text="۲" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SmsFilterSectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="تنظیمات اعلان پیامک" />
+
+                        <TextView
+                            style="@style/SmsFilterSectionSubtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="جلوگیری از اعلان تکراری" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SmsFilterBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="برای اینکه فقط اعلان پیامک‌های مهم نمایش داده شود، اعلان‌های برنامه پیامک فعلی گوشی را غیرفعال کنید. پیامک‌ها همچنان در همان برنامه ذخیره می‌مانند." />
+
+                <Button
+                    android:id="@+id/originalSmsSettingsButton"
+                    style="@style/SmsFilterButtonSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="تنظیمات اعلان برنامه SMS فعلی" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_warning"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="هشدار"
+                        android:src="@drawable/ic_warning" />
+
+                    <TextView
+                        style="@style/SmsFilterWarningText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="اگر اعلان برنامه پیامک قبلی را کامل غیرفعال نکنید، برای هر پیامک دو اعلان دریافت می‌کنید." />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/appSettingsButton"
+                    style="@style/SmsFilterButtonGhost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="تنظیمات اعلان این برنامه" />
+            </LinearLayout>
+
+            <!-- 3. Filter rules -->
+            <LinearLayout
+                style="@style/SmsFilterCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SmsFilterSectionNumber"
+                        android:text="۳" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SmsFilterSectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="عبارات فیلتر" />
+
+                        <TextView
+                            style="@style/SmsFilterSectionSubtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="کنترل کامل لیست فیلتر" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SmsFilterBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="پیامک‌هایی که شامل عبارات فعال زیر باشند بی‌صدا می‌مانند. هر مورد را می‌توانید موقتاً غیرفعال یا حذف کنید." />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/newKeywordInput"
+                        style="@style/SmsFilterInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="عبارت جدید..."
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:singleLine="true" />
+
+                    <Button
+                        android:id="@+id/addKeywordButton"
+                        style="@style/SmsFilterButtonPrimary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="8dp"
+                        android:drawableStart="@drawable/ic_plus"
+                        android:drawablePadding="6dp"
+                        android:minWidth="92dp"
+                        android:text="افزودن" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SmsFilterSectionSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="مثلاً: تخفیف، لغو، فروش ویژه" />
+
+                <LinearLayout
+                    android:id="@+id/keywordsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- 4. Quick test -->
+            <LinearLayout
+                style="@style/SmsFilterCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SmsFilterSectionNumber"
+                        android:text="۴" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/SmsFilterSectionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="آزمایش سریع" />
+
+                        <TextView
+                            style="@style/SmsFilterSectionSubtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="بدون ارسال پیامک واقعی" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SmsFilterBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="متن یک پیامک نمونه را وارد کنید تا نتیجه فیلتر و اعلان را همان‌جا ببینید." />
+
+                <EditText
+                    android:id="@+id/testMessage"
+                    style="@style/SmsFilterInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="top|start"
+                    android:hint="مثال: تخفیف ویژه - لغو ۱۱"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+
+                <Button
+                    android:id="@+id/testButton"
+                    style="@style/SmsFilterButtonPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="بررسی متن و تست اعلان" />
+
+                <TextView
+                    android:id="@+id/testResult"
+                    style="@style/SmsFilterStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+
+            <!-- Privacy note -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_privacy"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="حریم خصوصی"
+                    android:src="@drawable/ic_lock" />
+
+                <TextView
+                    style="@style/SmsFilterPrivacyText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:text="حریم خصوصی: متن پیامک و اطلاعات مخاطبین از گوشی خارج نمی‌شوند. این برنامه پیامک‌ها را حذف یا مسدود نمی‌کند؛ فقط اعلان تبلیغاتی را بی‌صدا می‌کند." />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
