@@ -6,8 +6,10 @@ import com.example.smsnotificationfilter.notification.SmsNotifications;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -27,10 +29,12 @@ import java.util.List;
 public final class MainActivity extends Activity {
     private static final int PERMISSION_REQUEST = 302;
     private TextView permissionStatus;
+    private TextView smsPermissionHint;
     private TextView testResult;
     private EditText testMessage;
     private EditText newKeywordInput;
     private LinearLayout keywordsContainer;
+    private Button smsPermissionHelpButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +43,7 @@ public final class MainActivity extends Activity {
         SmsNotifications.ensureChannel(this);
 
         permissionStatus = findViewById(R.id.permissionStatus);
+        smsPermissionHint = findViewById(R.id.smsPermissionHint);
         testResult = findViewById(R.id.testResult);
         testMessage = findViewById(R.id.testMessage);
         newKeywordInput = findViewById(R.id.newKeywordInput);
@@ -49,12 +54,14 @@ public final class MainActivity extends Activity {
         Button appSettings = findViewById(R.id.appSettingsButton);
         Button addKeywordButton = findViewById(R.id.addKeywordButton);
         Button testButton = findViewById(R.id.testButton);
+        smsPermissionHelpButton = findViewById(R.id.smsPermissionHelpButton);
 
         permissions.setOnClickListener(view -> requestNeededPermissions());
         originalSettings.setOnClickListener(view -> openDefaultSmsNotificationSettings());
         appSettings.setOnClickListener(view -> openNotificationSettings(getPackageName()));
         addKeywordButton.setOnClickListener(view -> addNewKeyword());
         testButton.setOnClickListener(view -> runLocalTest());
+        smsPermissionHelpButton.setOnClickListener(view -> openAppInfoSettings());
 
         updatePermissionStatus();
         renderRules();
@@ -93,7 +100,15 @@ public final class MainActivity extends Activity {
     public void onRequestPermissionsResult(int requestCode, String[] permissions,
                                             int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQUEST) updatePermissionStatus();
+        if (requestCode == PERMISSION_REQUEST) {
+            updatePermissionStatus();
+            if (Build.VERSION.SDK_INT >= 35
+                    && checkSelfPermission(Manifest.permission.RECEIVE_SMS)
+                            != PackageManager.PERMISSION_GRANTED
+                    && !shouldShowRequestPermissionRationale(Manifest.permission.RECEIVE_SMS)) {
+                showSmsPermissionHelp();
+            }
+        }
     }
 
     private void updatePermissionStatus() {
@@ -107,6 +122,48 @@ public final class MainActivity extends Activity {
         permissionStatus.setText("دسترسی دریافت SMS: " + (sms ? "فعال" : "غیرفعال")
                 + "\nاجازه نمایش اعلان: " + (notifications ? "فعال" : "غیرفعال")
                 + "\nدسترسی مخاطبین (نمایش نام فرستنده): " + (contacts ? "فعال" : "غیرفعال"));
+
+        boolean showRestrictedSettingsHelp =
+                !sms && Build.VERSION.SDK_INT >= 35;
+        if (smsPermissionHint != null) {
+            smsPermissionHint.setVisibility(
+                    showRestrictedSettingsHelp ? View.VISIBLE : View.GONE);
+            if (showRestrictedSettingsHelp) {
+                smsPermissionHint.setText("برای فعال‌سازی: دکمه زیر را بزنید، سپس در صفحه برنامه از منوی سه‌نقطه «Allow restricted settings» را بزنید و در Permissions → SMS گزینه Allow را انتخاب کنید.");
+            }
+        }
+        if (smsPermissionHelpButton != null) {
+            smsPermissionHelpButton.setVisibility(
+                    showRestrictedSettingsHelp ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void showSmsPermissionHelp() {
+        String message = "برای فعال‌سازی دسترسی SMS:\n\n"
+                + "۱. وارد تنظیمات برنامه (App info) شوید.\n"
+                + "۲. منوی سه‌نقطه بالای صفحه را باز کنید و «Allow restricted settings» را بزنید. (در سامسونگ ممکن است با نام «More» باشد.)\n"
+                + "۳. به Permissions → SMS بروید و Allow را انتخاب کنید.\n\n"
+                + "در اندروید ۱۵ و ۱۶، این مرحله برای اپ‌های نصب‌شده از خارج Google Play لازم است. اگر گزینه SMS خاکستری است، ابتدا مرحله ۲ را انجام دهید.";
+        new AlertDialog.Builder(this)
+                .setTitle("فعال‌سازی دسترسی SMS")
+                .setMessage(message)
+                .setPositiveButton("باز کردن تنظیمات برنامه",
+                        (dialog, which) -> openAppInfoSettings())
+                .setNegativeButton("بستن", null)
+                .show();
+    }
+
+    private void openAppInfoSettings() {
+        Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        intent.setData(Uri.parse("package:" + getPackageName()));
+        try {
+            startActivity(intent);
+            Toast.makeText(this,
+                    "در صفحه برنامه: منوی سه‌نقطه → Allow restricted settings",
+                    Toast.LENGTH_LONG).show();
+        } catch (Exception ex) {
+            Toast.makeText(this, "تنظیمات برنامه در دسترس نیست", Toast.LENGTH_LONG).show();
+        }
     }
 
     private void addNewKeyword() {
@@ -137,8 +194,39 @@ public final class MainActivity extends Activity {
             return;
         }
 
-        LayoutInflater inflater = LayoutInflater.from(this);
+        boolean hasColonDefault = false;
         for (SmsFilter.FilterRule rule : rules) {
+            if (rule.defaultRule && rule.text.contains(":")) {
+                hasColonDefault = true;
+                break;
+            }
+        }
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+        int defaultRulesShown = 0;
+        boolean colonDefaultShown = false;
+        boolean hasHiddenDefaults = false;
+
+        for (SmsFilter.FilterRule rule : rules) {
+            if (rule.defaultRule) {
+                boolean showDefault;
+                if (defaultRulesShown == 0) {
+                    showDefault = true;
+                } else if (!colonDefaultShown && hasColonDefault && rule.text.contains(":")) {
+                    showDefault = true;
+                    colonDefaultShown = true;
+                } else if (defaultRulesShown < 2 && !hasColonDefault) {
+                    showDefault = true;
+                } else {
+                    showDefault = false;
+                }
+                if (!showDefault) {
+                    hasHiddenDefaults = true;
+                    continue;
+                }
+                defaultRulesShown++;
+            }
+
             View row = inflater.inflate(R.layout.item_filter_keyword, keywordsContainer, false);
             Switch keywordSwitch = row.findViewById(R.id.keywordSwitch);
             TextView keywordText = row.findViewById(R.id.keywordText);
@@ -160,6 +248,23 @@ public final class MainActivity extends Activity {
             });
             keywordsContainer.addView(row);
         }
+
+        if (hasHiddenDefaults) {
+            TextView note = new TextView(this);
+            note.setText("سایر حالت‌های پیش‌فرض (با فاصله، دو نقطه و اعداد فارسی) به‌صورت خودکار فعال هستند.");
+            note.setTextColor(0xFF6B7280);
+            note.setTextSize(12f);
+            note.setLineSpacing(0f, 1.35f);
+            note.setPadding(0, dp(8), 0, 0);
+            note.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            keywordsContainer.addView(note);
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private void applyRuleVisualState(TextView keywordText, boolean enabled) {
